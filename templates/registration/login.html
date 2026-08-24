@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Sign in · Highline Residential</title>
+		<link rel="stylesheet" href="/static/tracker/app.css" />
+	</head>
+	<body class="login-page">
+		<main class="login-card">
+			<div class="brand-mark">N</div>
+			<p class="eyebrow">PROJECT TRACKER</p>
+			<h1>Welcome back</h1>
+			<p class="muted">Sign in to see what your team is shipping.</p>
+			{% if form.errors %}
+			<div class="alert">That username and password didn’t match.</div>
+			{% endif %}
+			<form method="post" class="login-form">
+				{% csrf_token %}
+				<label>Username<input name="username" autofocus required /></label>
+				<label
+					>Password<input type="password" name="password" required
+				/></label>
+				<input type="hidden" name="next" value="{{ next }}" />
+				<button type="submit">Sign in</button>
+			</form>
+		</main>
+	</body>
+</html>

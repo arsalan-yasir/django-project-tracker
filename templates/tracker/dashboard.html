@@ -1,0 +1,153 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Highline Residential · Projects</title>
+		<link rel="stylesheet" href="{% static 'tracker/app.css' %}" />
+	</head>
+	<body>
+		<header class="topbar">
+			<a class="brand" href="/"
+				><span class="brand-mark small">N</span> Highline Residential</a
+			>
+			<div class="user-area">
+				<span>{{ user.username }}</span>
+				<form action="{% url 'logout' %}" method="post">
+					{% csrf_token %}<button class="text-button">Sign out</button>
+				</form>
+			</div>
+		</header>
+		<main class="shell">
+			<section class="hero">
+				<div>
+					<p class="eyebrow">WORKSPACE</p>
+					<h1>Projects</h1>
+					<p class="muted">
+						A clear view of the work moving through your organization.
+					</p>
+				</div>
+				<label class="org-picker"
+					>Organization<select
+						id="organization"
+						aria-label="Organization"
+					></select
+				></label>
+			</section>
+			<div id="notice" class="alert hidden" role="alert"></div>
+			<section
+				id="stats"
+				class="stats"
+				aria-label="Project statistics"
+			></section>
+			<section class="toolbar">
+				<div class="segmented" aria-label="Project filter">
+					<button class="active" data-filter="all">All</button
+					><button data-filter="active">Active</button>
+				</div>
+				<button id="new-project" class="primary">+ New project</button>
+			</section>
+			<section id="projects" class="project-grid" aria-live="polite">
+				<div class="empty">Loading your workspace…</div>
+			</section>
+		</main>
+		<dialog id="project-dialog">
+			<form id="project-form">
+				<div class="dialog-head">
+					<div>
+						<p class="eyebrow">CREATE</p>
+						<h2>New project</h2>
+					</div>
+					<button
+						type="button"
+						class="icon-button"
+						data-close
+						aria-label="Close"
+					>
+						×
+					</button>
+				</div>
+				<label
+					>Project name<input
+						name="name"
+						maxlength="200"
+						required
+						placeholder="e.g. Mobile redesign"
+				/></label>
+				<label class="check"
+					><input type="checkbox" name="is_active" checked /> Active
+					project</label
+				>
+				<div class="dialog-actions">
+					<button type="button" class="secondary" data-close>Cancel</button
+					><button class="primary" type="submit">Create project</button>
+				</div>
+			</form>
+		</dialog>
+		<dialog id="task-dialog" class="task-dialog">
+			<div class="task-panel">
+				<div class="dialog-head">
+					<div>
+						<p class="eyebrow">PROJECT</p>
+						<h2 id="task-project-name">Tasks</h2>
+					</div>
+					<button
+						type="button"
+						class="icon-button"
+						data-task-close
+						aria-label="Close"
+					>
+						×
+					</button>
+				</div>
+				<div id="task-notice" class="alert hidden" role="alert"></div>
+				<div class="task-tools">
+					<div class="segmented task-filters">
+						<button class="active" data-task-filter="">All</button
+						><button data-task-filter="open">Open</button
+						><button data-task-filter="in_progress">In progress</button
+						><button data-task-filter="done">Done</button>
+					</div>
+					<button id="show-task-form" class="primary">+ Add task</button>
+				</div>
+				<form id="task-form" class="task-form hidden">
+					<label class="wide"
+						>Title<input
+							name="title"
+							maxlength="250"
+							required
+							placeholder="What needs to be done?"
+					/></label>
+					<label class="wide"
+						>Description<textarea
+							name="description"
+							rows="3"
+							placeholder="Optional details"
+						></textarea>
+					</label>
+					<label
+						>Assignee<select name="assigned_to">
+							<option value="">Unassigned</option>
+						</select></label
+					>
+					<label
+						>Status<select name="status">
+							<option value="open">Open</option>
+							<option value="in_progress">In progress</option>
+							<option value="done">Done</option>
+						</select></label
+					>
+					<label>Due date<input type="date" name="due_date" /></label>
+					<div class="task-form-actions">
+						<button type="button" class="secondary" id="cancel-task">
+							Cancel</button
+						><button type="submit" class="primary">Create task</button>
+					</div>
+				</form>
+				<div id="task-list" class="task-list" aria-live="polite"></div>
+			</div>
+		</dialog>
+		<script src="{% static 'tracker/app.js' %}" defer></script>
+	</body>
+</html>
